@@ -28,3 +28,4 @@ vim/undodir/
 .vim/
 .node-version
 .gitconfig_identity
+journals/

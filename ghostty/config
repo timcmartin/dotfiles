@@ -1,0 +1,13 @@
+theme = TokyoNight
+font-size = 16
+font-family = "JetBrainsMono Nerd Font"
+adjust-cell-height = 5
+command = /bin/zsh
+background-blur-radius = 20
+background-opacity = 0.7
+mouse-hide-while-typing = true
+window-decoration = true
+macos-option-as-alt = true
+macos-titlebar-style = hidden
+window-padding-x = 10
+window-padding-y = 10
