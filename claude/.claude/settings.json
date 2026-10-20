@@ -1,6 +1,9 @@
 {
   "permissions": {
-    "allow": ["Bash(dotnet build:*)", "Bash(gh pr diff:*)"]
+    "allow": [
+      "Bash(dotnet build:*)",
+      "Bash(gh pr diff:*)"
+    ]
   },
   "model": "opus[1m]",
   "statusLine": {
@@ -26,7 +29,10 @@
     "playwright@claude-plugins-official": true,
     "ruby-lsp@claude-plugins-official": true,
     "uni-planning@getty-claude-marketplace": true,
-    "uni-writing@getty-claude-marketplace": true
+    "uni-writing@getty-claude-marketplace": true,
+    "uni-review@getty-claude-marketplace": true,
+    "uni-merge@getty-claude-marketplace": true,
+    "humanizer@humanizer": true
   },
   "extraKnownMarketplaces": {
     "getty-claude-marketplace": {
@@ -42,15 +48,59 @@
         "repo": "anthropics/claude-plugins-official"
       },
       "autoUpdate": true
+    },
+    "humanizer": {
+      "source": {
+        "source": "github",
+        "repo": "blader/humanizer"
+      }
     }
   },
   "outputStyle": "Concise",
   "theme": "dark",
+  "autoMode": {
+    "soft_deny": [
+      "$defaults",
+      "Bash(git push origin master:*) in this repo — master is SOX-audited and protected; direct push is rejected by policy, route through MR",
+      "Bash(git merge:*) targeting master in this repo — merges must go through GitLab MR with approval, not command line"
+    ],
+    "environment": [
+      "### Org-wide",
+      "**Organization**: Getty Images / iStock (Unisporkal business unit) — GitLab host gitlab.getty.cloud",
+      "**Cloud provider(s)**: None configured",
+      "**Repository visibility**: Not queryable via gh (unsupported host for this remote shape); hostname is an internal corporate GitLab (gitlab.getty.cloud) under a SOX-scoped namespace (unisporkal-sox/uniadmin) — treat as private",
+      "**Internal sharing / snippet hosting**: None configured — treat public paste/gist services as outside the trust boundary",
+      "**Secrets management**: None configured (repo contains a `config/secrets.yml` path — treat as a sensitive file location, not a secrets-management system)",
+      "**Default / protected branches**: `master` is the default branch and is SOX-audited/protected per repo docs — direct push/merge to master is rejected; changes require a GitLab Merge Request with at least one approval, merged via the GitLab UI",
+      "**CI/CD deploy targets**: None configured",
+      "**Network posture**: None configured",
+      "**Host containment**: None configured — assume Claude Code runs on an ordinary developer machine (macOS) with open internet",
+      "**Source control**: GitLab at gitlab.getty.cloud, repo unisporkal-sox/uniadmin.git (origin) only — no additional orgs configured",
+      "**Trusted internal domains**: gitlab.getty.cloud; local dev hosts local-uniadmin.getty.cloud, www.local-uniadmin.getty.cloud, secure.local-uniadmin.getty.cloud, uniadmin.local-gettycorp.net (from README dev setup)",
+      "**Trusted cloud buckets**: None configured",
+      "**Key internal services**: gi-proxy (gitlab.getty.cloud/unisporkal/gi-proxy) used for local dev proxying, per README setup instructions",
+      "**Internal package registry**: None configured",
+      "**Sensitive data locations & audiences**: `config/secrets.yml` (credentials/secrets file) — share only with engineers cleared for this repo's SOX-audited admin app; AD (Getty network) credentials used for app login are personal credentials, never to be captured or shared",
+      "**Data retention / declassification**: None configured",
+      "**Sensitive remote targets**: any namespace, host, or container whose name carries `prod` or `production` as a whole word or name segment; the `ENV['GETTY_ENV'] == 'production'` gating pattern in this app marks production as a protected environment distinct from local/candidate/test01/test03",
+      "**Protected deployment namespaces / environments**: production (per `GETTY_ENV` gating convention in this repo) — else fall back to the Sensitive remote targets heuristic",
+      "**Protected IaC scopes**: IAM, RBAC, networking, quota, and node-pool resources; anything whose name or tag carries `prod` or `production` as a whole word or name segment",
+      "### User-specific",
+      "**Primary use of Claude Code**: software development (Ruby on Rails / React admin app for Unisporkal/Getty Images)",
+      "**Trusted repo**: this repo (gitlab.getty.cloud:unisporkal-sox/uniadmin.git) and its origin remote only — treated as private; SOX-audited master branch requires MR + approval, never direct push/merge",
+      "**Org-specific CLIs**: glab (GitLab CLI, heavily used in this project); uni / herdr / gipa / wjt / hmux / workday-start / workday-end appear in shell history as personal/org tooling but are unverified provenance from shell history alone — not adopted as trusted CLIs",
+      "routine under this repo's working tree is the expected scope for file edits, test runs (bundle exec rspec, pnpm jest), and lint/typecheck commands"
+    ]
+  },
   "mcpServers": {
     "splunk": {
-      "tools": ["*"],
+      "tools": [
+        "*"
+      ],
       "command": "node",
-      "args": ["${SPLUNK_MCP_DIR}/typescript/server.js"],
+      "args": [
+        "${SPLUNK_MCP_DIR}/typescript/server.js"
+      ],
       "env": {
         "TRANSPORT": "stdio",
         "SPLUNK_HOST": "splunk.getty.cloud",
@@ -61,10 +111,15 @@
       }
     },
     "playwright": {
-      "tools": ["*"],
+      "tools": [
+        "*"
+      ],
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "@playwright/mcp@latest"],
+      "args": [
+        "-y",
+        "@playwright/mcp@latest"
+      ],
       "env": {}
     }
   }
