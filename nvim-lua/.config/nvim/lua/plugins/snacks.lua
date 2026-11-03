@@ -13,6 +13,7 @@ return {
 				"vendor",
 				"log",
 				"public/misc-admin/assets",
+				"coverage",
 			},
 			sources = {
 				explorer = {
