@@ -49,6 +49,7 @@ Senior front-end engineer at Getty Images. Treat me as an expert — never overs
 - Never amend commits — always create new ones
 - Never skip hooks (--no-verify)
 - Confirm before destructive operations (reset --hard, force push, branch -D, etc.)
+- Ignore `Gemfile.lock` changes. Ruby processes rewrite it automatically and I revert it myself before committing. Don't mention it, ask about it, stage it, commit it, or revert it, unless I changed the Gemfile in that task.
 
 ## General Behavior
 
