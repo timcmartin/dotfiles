@@ -22,7 +22,7 @@ stow -t "$UNISPORKAL/misc_admin/.dev" .
 
 ## Example: misc_admin/
 - `token.rb`: Ruby script to extract a secure token from a URL.
-- `codecompanion-workspace.json`: VSCode workspace settings (large file).
+- `codecompanion-workspace.json`: CodeCompanion.nvim workspace (per-feature context groups and prompts). Reference only; CodeCompanion is no longer installed.
 - `eslintrc.json`: ESLint configuration for JavaScript/React.
 - `coc-settings.json`: Editor (CoC) settings for TypeScript, ESLint, Prettier, etc.
 - `README.md`: Project-specific notes for misc_admin.

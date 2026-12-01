@@ -19,7 +19,7 @@ To install your Neovim Lua configuration on a new machine:
 ```sh
 cd ~/.dotfiles  # or wherever your dotfiles repo is
 stow -t ~ nvim-lua --adopt
-git reset --HARD
+git reset --hard
 stow -t ~ nvim-lua
 ```
 
@@ -51,55 +51,8 @@ cp -a ~/.local/share/nvim.bak/sessions ~/.local/share/nvim/sessions
 
 ## Lazy Extras
 
-● ai.sidekick
-● coding.blink
-● coding.yanky
-● editor.dial
-● editor.inc-rename
-● editor.mini-diff
-● editor.snacks_explorer
-● editor.snacks_picker
-● formatting.prettier
-● linting.eslint
-● util.dot
-● util.mini-hipatterns
+Extras are imported in `lua/config/lazy.lua`, not `lazyvim.json` (which is not version-controlled):
 
-Enabled Languages: (7) permissions.
-● lang.angular
-● lang.docker
-● lang.git
-● lang.markdown
-● lang.ruby
-● lang.typescript
-● lang.yaml
-
-lazyvim.json
-
-```json
-{
-  "extras": [
-    "lazyvim.plugins.extras.ai.sidekick",
-    "lazyvim.plugins.extras.coding.yanky",
-    "lazyvim.plugins.extras.editor.dial",
-    "lazyvim.plugins.extras.editor.inc-rename",
-    "lazyvim.plugins.extras.editor.mini-diff",
-    "lazyvim.plugins.extras.editor.refactoring",
-    "lazyvim.plugins.extras.formatting.prettier",
-    "lazyvim.plugins.extras.lang.docker",
-    "lazyvim.plugins.extras.lang.git",
-    "lazyvim.plugins.extras.lang.json",
-    "lazyvim.plugins.extras.lang.markdown",
-    "lazyvim.plugins.extras.lang.ruby",
-    "lazyvim.plugins.extras.lang.typescript",
-    "lazyvim.plugins.extras.lang.yaml",
-    "lazyvim.plugins.extras.linting.eslint",
-    "lazyvim.plugins.extras.util.dot",
-    "lazyvim.plugins.extras.util.mini-hipatterns"
-  ],
-  "install_version": 8,
-  "news": {
-    "NEWS.md": "11866"
-  },
-  "version": 8
-}
-```
+- `lang.typescript`
+- `linting.eslint`
+- `formatting.prettier`

@@ -11,10 +11,10 @@ vim.keymap.set("n", "<localleader>js", ":set ft=javascript<CR>", {})
 -- DateTime
 vim.keymap.set("i", "<F5>", '<C-R>=strftime("%b %d, %Y")<CR>', {})
 -- Managing Tabs & Navigation
-vim.keymap.set({ "n", "v", "i" }, "<leader>tn", ":tabnew<CR>", {})
-vim.keymap.set({ "n", "v", "i" }, "<leader>to", ":tabonly<CR>", {})
-vim.keymap.set({ "n", "v", "i" }, "<leader>tc", ":tabclose<CR>", {})
-vim.keymap.set({ "n", "v", "i" }, "<leader>tm", ":tabmove<space>", {})
+vim.keymap.set({ "n", "v" }, "<leader>tn", "<Cmd>tabnew<CR>", {})
+vim.keymap.set({ "n", "v" }, "<leader>to", "<Cmd>tabonly<CR>", {})
+vim.keymap.set({ "n", "v" }, "<leader>tc", "<Cmd>tabclose<CR>", {})
+vim.keymap.set({ "n", "v" }, "<leader>tm", ":<C-u>tabmove<space>", {})
 vim.keymap.set("n", "th", ":tabfirst<CR>", {})
 vim.keymap.set("n", "tj", ":tabnext<CR>", {})
 vim.keymap.set("n", "tk", ":tabprev<CR>", {})
@@ -40,7 +40,7 @@ local function yank_wiki_link(dir_only)
 		return
 	end
 	local path = vim.fn.fnamemodify(bufname, dir_only and ":p:h" or ":p")
-	local home = vim.loop.os_homedir()
+	local home = vim.uv.os_homedir()
 	path = path:gsub("^" .. vim.pesc(home) .. "/", "~/")
 	local link = string.format("[[file:%s]]", path)
 	vim.fn.setreg("+", link)
@@ -53,32 +53,30 @@ vim.keymap.set("n", "<leader>fL", function()
 	yank_wiki_link(true)
 end, { desc = "Yank wiki file link (folder)" })
 -- Vimwiki Diary Note
-vim.keymap.set({ "n", "v", "i" }, "<leader>dd", ":VimwikiMakeDiaryNote", {})
+vim.keymap.set({ "n", "v" }, "<leader>dd", ":<C-u>VimwikiMakeDiaryNote", {})
 -- Resize
 vim.keymap.set("n", "<leader><Up>", "<cmd>resize +2<cr>", { desc = "Increase Window Height" })
 vim.keymap.set("n", "<leader><Down>", "<cmd>resize -2<cr>", { desc = "Decrease Window Height" })
 vim.keymap.set("n", "<leader><Right>", "<cmd>vertical resize +2<cr>", { desc = "Increase Window Width" })
 vim.keymap.set("n", "<leader><Left>", "<cmd>vertical resize -2<cr>", { desc = "Decrease Window Width" })
-
-
 vim.keymap.set(
 	"n",
 	"<leader>js",
-	":r ~/Dotfiles/vim/boilerplate/javascriptreact.txt<CR>",
+	":r ~/.dotfiles/boilerplate/javascriptreact.txt<CR>",
 	{ noremap = true, silent = true }
 )
 -- Open Getty Diary
 vim.keymap.set(
 	"n",
 	"<localleader>gd",
-	":e /Users/tim.martin/Library/CloudStorage/Dropbox/vimwiki/getty/diary/diary.md<CR>",
+	":e $DROPBOX_DIR/vimwiki/getty/diary/diary.md<CR>",
 	{ noremap = true, silent = true }
 )
 -- Open Getty Index
 vim.keymap.set(
 	"n",
 	"<localleader>gi",
-	":e /Users/tim.martin/Library/CloudStorage/Dropbox/vimwiki/getty/index.md<CR>",
+	":e $DROPBOX_DIR/vimwiki/getty/index.md<CR>",
 	{ noremap = true, silent = true }
 )
 -- Unused Buffers
@@ -118,7 +116,7 @@ vim.keymap.set("n", "<leader>rp", function()
 end, { desc = "Convert route to pattern" })
 -- Gitlab
 vim.keymap.set("n", "<leader>rg", function()
-	local prefix = "/Users/tim.martin/src/getty/unisporkal/misc_admin/"
+	local prefix = vim.fn.expand("~/src/getty/unisporkal/misc_admin/")
 	local base_url = "https://gitlab.getty.cloud/unisporkal-sox/uniadmin/-/blob/master/"
 	local line = vim.api.nvim_get_current_line()
 	local path = line
@@ -142,13 +140,7 @@ vim.keymap.set("n", "<leader>rg", function()
 	end
 
 	-- Copy to clipboard
-	if vim.fn.has("mac") == 1 then
-		vim.fn.setreg("+", url)
-	elseif vim.fn.has("unix") == 1 then
-		vim.fn.setreg("+", url)
-	elseif vim.fn.has("win32") == 1 then
-		vim.fn.setreg("+", url)
-	end
+	vim.fn.setreg("+", url)
 end, { desc = "Convert local path to GitLab URL, open in browser, and copy to clipboard" })
 -- Obsidian wiki link
 vim.keymap.set("n", "<leader>rw", function()
@@ -166,14 +158,8 @@ vim.keymap.set("n", "<leader>rw", function()
 end, { desc = "Convert path to wn.Stories wiki link and copy to clipboard" })
 -- TODO.txt
 vim.keymap.set("n", "<leader>te", function()
-	local path = vim.fn.expand("$HOME/Dropbox/Apps/Todotxt+/todo.txt")
+	local path = vim.fn.expand("$DROPBOX_DIR/Apps/Todotxt+/todo.txt")
 	vim.cmd("vsplit " .. vim.fn.fnameescape(path))
 end, { noremap = true, silent = true, desc = "Open todo.txt in vsplit" })
 -- lsp
-vim.keymap.set("n", "K", vim.lsp.buf.hover, {})
-vim.keymap.set("n", "gD", vim.lsp.buf.declaration, {})
-vim.keymap.set("n", "gd", vim.lsp.buf.definition, {})
-vim.keymap.set("n", "gr", vim.lsp.buf.references, {})
-vim.keymap.set("n", "gF", vim.lsp.buf.format, {})
-vim.keymap.set({ "n", "v" }, "<leader>ca", vim.lsp.buf.code_action, {})
 vim.keymap.set("n", "<localleader>rn", vim.lsp.buf.rename, {})

@@ -7,8 +7,8 @@ return {
   },
   cmd = { "TodoTxt", "DoneTxt" },
   opts = {
-    todotxt = home .. "/Library/CloudStorage/Dropbox/apps/Todotxt+/todo.txt",
-    donetxt = home .. "/Library/CloudStorage/Dropbox/apps/Todotxt+/done.txt",
+    todotxt = home .. "/Library/CloudStorage/Dropbox/Apps/Todotxt+/todo.txt",
+    donetxt = home .. "/Library/CloudStorage/Dropbox/Apps/Todotxt+/done.txt",
   },
   keys = {
     { "<localleader>tn", "<cmd>TodoTxt new<cr>", desc = "New todo entry" },

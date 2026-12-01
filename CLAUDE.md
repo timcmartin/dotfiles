@@ -61,7 +61,7 @@ Directories that are simply absent from `PACKAGES`/`DIRECTORIES`/`CONFIG_PACKAGE
 
 Config lives in `nvim-lua/.config/nvim/lua/` with:
 - `config/` — LazyVim core overrides (keymaps, options, autocmds)
-- `plugins/` — Custom plugin specs (Copilot, Sidekick, etc.)
+- `plugins/` — Custom plugin specs (Sidekick running the `claude` CLI, vimwiki, etc.). No Copilot or CodeCompanion; Claude Code via Sidekick is the only AI integration.
 
 Backup script: `~/.scripts/backup_nvim.sh [--no-restore-sessions] [--no-lazyvim]`
 

@@ -83,7 +83,7 @@ These are not handled by Brew or Strap, but are part of your environment:
     git clone https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-autosuggestions
     ```
 
-- **Copilot**: <https://docs.github.com/en/copilot/using-github-copilot/getting-started-with-github-copilot?tool=vimneovim>
+- **Claude Code**: `brew install --cask claude-code`, then `claude /login` (used in Neovim via Sidekick, `<leader>as`)
 - eslint-watch: `yarn global add eslint eslint-watch`
 - **AWS config**
 - **TMUX Plugin Manager** (legacy tmux only): `git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm`
