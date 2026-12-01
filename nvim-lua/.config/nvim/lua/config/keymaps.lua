@@ -69,14 +69,14 @@ vim.keymap.set(
 vim.keymap.set(
 	"n",
 	"<localleader>gd",
-	":e $DROPBOX_DIR/vimwiki/getty/diary/diary.md<CR>",
+	":e $ONEDRIVE_DIR/Documents/wiki/diary/diary.md<CR>",
 	{ noremap = true, silent = true }
 )
 -- Open Getty Index
 vim.keymap.set(
 	"n",
 	"<localleader>gi",
-	":e $DROPBOX_DIR/vimwiki/getty/index.md<CR>",
+	":e $ONEDRIVE_DIR/Documents/wiki/index.md<CR>",
 	{ noremap = true, silent = true }
 )
 -- Unused Buffers
@@ -147,15 +147,15 @@ vim.keymap.set("n", "<leader>rw", function()
 	local line = vim.api.nvim_get_current_line()
 	-- Keep any leading indentation / list marker outside the link
 	local prefix, rest = line:match("^(%s*[-*+]?%s*)(.*)$")
-	local path = vim.trim(rest):gsub("%.md$", "")
-	local name = path:match("([^/]+)$") or path
+	local path = vim.trim(rest):gsub("%.md$", ""):gsub("^.*/Documents/wiki/", ""):gsub("^/", "")
+	local name = path:match("([^/]+)/index$") or path:match("([^/]+)$") or path
 	local label = name:gsub("[-_]", " "):gsub("(%a[%w']*)", function(word)
 		return word:sub(1, 1):upper() .. word:sub(2)
 	end)
-	local link = "[[wn.Stories:" .. path .. "|" .. label .. "]]"
+	local link = "[[/" .. path .. "|" .. label .. "]]"
 	vim.api.nvim_set_current_line(prefix .. link)
 	vim.fn.setreg("+", link)
-end, { desc = "Convert path to wn.Stories wiki link and copy to clipboard" })
+end, { desc = "Convert wiki path to root-relative wiki link and copy to clipboard" })
 -- TODO.txt
 vim.keymap.set("n", "<leader>te", function()
 	local path = vim.fn.expand("$DROPBOX_DIR/Apps/Todotxt+/todo.txt")

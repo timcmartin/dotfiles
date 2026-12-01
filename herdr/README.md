@@ -6,10 +6,10 @@ isn't in use.
 
 ## Files in this package
 
-| Path | Purpose |
-|---|---|
-| `config.toml` | Herdr config. Stowed to `~/.config/herdr/config.toml`. |
-| `projects/` | My actual per-project `hmux` layouts. Stowed to `~/.config/herdr/projects/`. |
+| Path          | Purpose                                                                      |
+| ------------- | ---------------------------------------------------------------------------- |
+| `config.toml` | Herdr config. Stowed to `~/.config/herdr/config.toml`.                       |
+| `projects/`   | My actual per-project `hmux` layouts. Stowed to `~/.config/herdr/projects/`. |
 
 The `hmux` launcher itself and the layout DSL reference now live in the
 standalone [`hmuxinator`](https://gitlab.getty.cloud/tmartin/hmuxinator)
@@ -41,6 +41,7 @@ hmux <project>
 ```
 
 `hmux <project>` behaviour:
+
 - If a workspace labeled `<project>` already exists, focus it.
 - Otherwise, read `~/.config/herdr/projects/<project>.sh` (if present) and
   create a fresh workspace with the layout it describes.
@@ -88,53 +89,53 @@ subset I actually use.
 
 ### Workspaces (== projects in Model B)
 
-| Key | Action |
-|---|---|
-| `prefix+w` | Workspace picker (fuzzy switcher across everything) |
-| `prefix+shift+n` | New empty workspace |
-| `prefix+shift+w` | Rename current workspace |
-| `prefix+shift+d` | Close current workspace |
-| `prefix+g` | Goto (jump-to-anything picker) |
+| Key              | Action                                              |
+| ---------------- | --------------------------------------------------- |
+| `prefix+w`       | Workspace picker (fuzzy switcher across everything) |
+| `prefix+shift+n` | New empty workspace                                 |
+| `prefix+shift+w` | Rename current workspace                            |
+| `prefix+shift+d` | Close current workspace                             |
+| `prefix+g`       | Goto (jump-to-anything picker)                      |
 
 ### Tabs (inside a workspace)
 
-| Key | Action |
-|---|---|
-| `prefix+c` | New tab |
+| Key                     | Action              |
+| ----------------------- | ------------------- |
+| `prefix+c`              | New tab             |
 | `prefix+n` / `prefix+p` | Next / previous tab |
-| `prefix+1` … `prefix+9` | Jump to tab N |
-| `prefix+shift+t` | Rename tab |
-| `prefix+shift+x` | Close tab |
+| `prefix+1` … `prefix+9` | Jump to tab N       |
+| `prefix+shift+t`        | Rename tab          |
+| `prefix+shift+x`        | Close tab           |
 
 ### Panes
 
-| Key | Action |
-|---|---|
-| `prefix+minus` | Horizontal split (new pane below) |
-| `prefix+v` | Vertical split (new pane to the right) |
-| `prefix+h` / `j` / `k` / `l` | Focus pane in that direction |
-| `prefix+tab` / `prefix+shift+tab` | Cycle panes |
-| `prefix+z` | Zoom / unzoom current pane (fullscreen) |
-| `prefix+r` | Resize mode (then h/j/k/l) |
-| `prefix+x` | Close pane |
-| `prefix+shift+p` | Rename pane |
-| `prefix+e` | Edit scrollback in `$EDITOR` |
+| Key                               | Action                                  |
+| --------------------------------- | --------------------------------------- |
+| `prefix+minus`                    | Horizontal split (new pane below)       |
+| `prefix+v`                        | Vertical split (new pane to the right)  |
+| `prefix+h` / `j` / `k` / `l`      | Focus pane in that direction            |
+| `prefix+tab` / `prefix+shift+tab` | Cycle panes                             |
+| `prefix+z`                        | Zoom / unzoom current pane (fullscreen) |
+| `prefix+r`                        | Resize mode (then h/j/k/l)              |
+| `prefix+x`                        | Close pane                              |
+| `prefix+shift+p`                  | Rename pane                             |
+| `prefix+e`                        | Edit scrollback in `$EDITOR`            |
 
 ### Meta
 
-| Key | Action |
-|---|---|
-| `prefix+?` | Help — full keymap |
-| `prefix+s` | Settings |
-| `prefix+b` | Toggle sidebar |
-| `prefix+q` | Detach (server keeps running) |
-| `prefix+shift+r` | Reload `config.toml` |
-| `prefix+o` | Open notification target |
+| Key              | Action                        |
+| ---------------- | ----------------------------- |
+| `prefix+?`       | Help — full keymap            |
+| `prefix+s`       | Settings                      |
+| `prefix+b`       | Toggle sidebar                |
+| `prefix+q`       | Detach (server keeps running) |
+| `prefix+shift+r` | Reload `config.toml`          |
+| `prefix+o`       | Open notification target      |
 
 ### Git worktrees
 
-| Key | Action |
-|---|---|
+| Key              | Action                                                         |
+| ---------------- | -------------------------------------------------------------- |
 | `prefix+shift+g` | New worktree from current workspace (opens as a grouped child) |
 
 ### Copy mode (scrollback + search)
@@ -143,20 +144,20 @@ subset I actually use.
 copy mode. The pane process keeps running; copy mode just pins the viewport
 in history.
 
-| Key | Action |
-|---|---|
-| `prefix+[` | Enter copy mode |
-| `h` `j` `k` `l` / arrows | Move |
-| `w` `b` `e` | Word motions (tmux-style) |
-| `{` / `}` | Paragraph jump |
-| `PageUp` / `PageDown` | Page |
-| `ctrl+b` / `ctrl+f` | Half-page back / forward |
-| `ctrl+u` / `ctrl+d` | Half-page up / down |
-| `/` / `?` | Forward / backward search (smart case) |
-| `n` / `N` | Next / previous match |
-| `v` or `space` | Start selection |
-| `y` or `enter` | Copy selection |
-| `q` or `esc` | Exit copy mode |
+| Key                      | Action                                 |
+| ------------------------ | -------------------------------------- |
+| `prefix+[`               | Enter copy mode                        |
+| `h` `j` `k` `l` / arrows | Move                                   |
+| `w` `b` `e`              | Word motions (tmux-style)              |
+| `{` / `}`                | Paragraph jump                         |
+| `PageUp` / `PageDown`    | Page                                   |
+| `ctrl+b` / `ctrl+f`      | Half-page back / forward               |
+| `ctrl+u` / `ctrl+d`      | Half-page up / down                    |
+| `/` / `?`                | Forward / backward search (smart case) |
+| `n` / `N`                | Next / previous match                  |
+| `v` or `space`           | Start selection                        |
+| `y` or `enter`           | Copy selection                         |
+| `q` or `esc`             | Exit copy mode                         |
 
 Mouse drag-select in a pane also copies without entering copy mode.
 

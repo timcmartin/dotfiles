@@ -22,7 +22,7 @@ end, {})
 vim.api.nvim_create_augroup("WikiDiary", { clear = true })
 vim.api.nvim_create_autocmd("BufWritePre", {
 	group = "WikiDiary",
-	pattern = "*/vimwiki/getty/diary/*.md",
+	pattern = "*/Documents/wiki/diary/*.md",
 	callback = function()
 		-- Get the current buffer's filename
 		local filename = vim.fn.expand("%:t")

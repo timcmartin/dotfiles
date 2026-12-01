@@ -6,7 +6,7 @@ return {
 	init = function()
 		vim.g.vimwiki_list = {
 			{
-				path = "$DROPBOX_DIR/vimwiki/getty",
+				path = "$ONEDRIVE_DIR/Documents/wiki",
 				syntax = "markdown",
 				ext = ".md",
 				name = "Getty",
@@ -19,24 +19,6 @@ return {
 				ext = ".wiki",
 				name = "Personal",
 				diary_caption_level = 0,
-			},
-			{
-				path = "$ONEDRIVE_DIR/Documents/stories",
-				syntax = "markdown",
-				ext = ".md",
-				name = "Stories",
-			},
-			{
-				path = "$ONEDRIVE_DIR/Documents/projects",
-				syntax = "markdown",
-				ext = ".md",
-				name = "Projects",
-			},
-			{
-				path = "$DROPBOX_DIR/vimwiki/getty",
-				syntax = "markdown",
-				ext = ".md",
-				name = "GettyDocs",
 			},
 		}
 		vim.g.vimwiki_ext2syntax = {
@@ -59,7 +41,7 @@ return {
 		-- Notes re: links
 		-- [[path/to/the/file|friendly title]] will create a file
 		-- in the directory.  Without path, defaults to current
-		-- Cross-wiki links to the Stories wiki (OneDrive) use named interwiki syntax:
-		-- [[wn.Stories:2026-08/signin-errors/investigation|Sign-in errors investigation]]
+		-- Work folders live under work/ in the Getty wiki; a leading / is relative to the wiki root:
+		-- [[/work/2026-08/signin-errors/investigation|Sign-in errors investigation]]
 	end,
 }

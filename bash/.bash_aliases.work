@@ -73,7 +73,7 @@ alias gikarmabrowser='pnpm debug-test'
 # GI Git
 alias gilock='g co Gemfile.lock'
 alias gimerge='git merge --no-ff'
-alias givim="nvim -O $DROPBOX_DIR/vimwiki/getty/diary/diary.wiki $DROPBOX_DIR/vimwiki/getty/index.wiki"
+alias givim="nvim -O $ONEDRIVE_DIR/Documents/wiki/diary/diary.md $ONEDRIVE_DIR/Documents/wiki/index.md"
 
 # Directory navigation - Getty projects
 alias account='cd $UNISPORKAL/account'

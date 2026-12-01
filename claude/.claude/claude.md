@@ -51,6 +51,13 @@ Senior front-end engineer at Getty Images. Treat me as an expert — never overs
 - Confirm before destructive operations (reset --hard, force push, branch -D, etc.)
 - Ignore `Gemfile.lock` changes. Ruby processes rewrite it automatically and I revert it myself before committing. Don't mention it, ask about it, stage it, commit it, or revert it, unless I changed the Gemfile in that task.
 
+## Work Notes (work account only)
+
+- When I ask you to save notes, plans, investigations, summaries or MR text, write them to my wiki at `$ONEDRIVE_DIR/Documents/wiki/<team>/<slug>/`, never into a repo or a stray folder. Read `$ONEDRIVE_DIR/Documents/wiki/README.md` for layout and naming before creating anything there.
+- Current team: `unisporkal/` (moving to `sales-tools/` in January 2027). Cross-team or tooling work goes in `general/`.
+- Slugs are readable kebab-case (`right-click-save`, not a ticket ID). Every work folder has an `index.md`. Create it from the README template if it's missing, and add the ticket, branch and this session's `claude --resume` ID.
+- Raw dumps (JSON, CSV, API responses) go in the work folder's `data/`.
+
 ## General Behavior
 
 - Ask before making changes that touch many files when scope is unclear
