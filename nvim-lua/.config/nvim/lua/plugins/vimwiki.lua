@@ -4,23 +4,25 @@ return {
 	event = { "BufEnter *.wiki", "BufEnter *.md" },
 	keys = { "<leader>ww", "<leader>wt" },
 	init = function()
-		vim.g.vimwiki_list = {
-			{
+		local wikis = {}
+		if vim.fn.isdirectory(vim.fn.expand("$ONEDRIVE_DIR/Documents/wiki")) == 1 then
+			table.insert(wikis, {
 				path = "$ONEDRIVE_DIR/Documents/wiki",
 				syntax = "markdown",
 				ext = ".md",
 				name = "Getty",
 				diary_caption_level = 0,
-			},
-			{
-				path = "$DROPBOX_DIR/vimwiki/personal",
-				path_html = "",
-				syntax = "default",
-				ext = ".wiki",
-				name = "Personal",
-				diary_caption_level = 0,
-			},
-		}
+			})
+		end
+		table.insert(wikis, {
+			path = "$DROPBOX_DIR/vimwiki/personal",
+			path_html = "",
+			syntax = "default",
+			ext = ".wiki",
+			name = "Personal",
+			diary_caption_level = 0,
+		})
+		vim.g.vimwiki_list = wikis
 		vim.g.vimwiki_ext2syntax = {
 			[".md"] = "markdown",
 			[".markdown"] = "markdown",

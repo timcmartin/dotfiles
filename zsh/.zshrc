@@ -4,6 +4,7 @@ case "$USER" in
     USER_HOME="/Users/tim.martin"
     PERSONAL_SRC="$USER_HOME/src/personal"
     DOTFILES_DIR="$USER_HOME/.dotfiles"
+    export ONEDRIVE_DIR="$USER_HOME/Library/CloudStorage/OneDrive-GettyImages"
     ;;
   timcmartin)
     USER_HOME="/Users/timcmartin"
@@ -49,9 +50,6 @@ SPACESHIP_PROMPT_ORDER=(
 
 # --- Dropbox ---
 export DROPBOX_DIR="$USER_HOME/Library/CloudStorage/Dropbox"
-
-# --- OneDrive ---
-export ONEDRIVE_DIR="$USER_HOME/Library/CloudStorage/OneDrive-GettyImages"
 
 # --- Editor ---
 export EDITOR="nvim"

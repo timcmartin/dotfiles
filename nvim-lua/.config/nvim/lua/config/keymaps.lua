@@ -65,20 +65,22 @@ vim.keymap.set(
 	":r ~/.dotfiles/boilerplate/javascriptreact.txt<CR>",
 	{ noremap = true, silent = true }
 )
--- Open Getty Diary
-vim.keymap.set(
-	"n",
-	"<localleader>gd",
-	":e $ONEDRIVE_DIR/Documents/wiki/diary/diary.md<CR>",
-	{ noremap = true, silent = true }
-)
--- Open Getty Index
-vim.keymap.set(
-	"n",
-	"<localleader>gi",
-	":e $ONEDRIVE_DIR/Documents/wiki/index.md<CR>",
-	{ noremap = true, silent = true }
-)
+if vim.fn.isdirectory(vim.fn.expand("$ONEDRIVE_DIR/Documents/wiki")) == 1 then
+	-- Open Getty Diary
+	vim.keymap.set(
+		"n",
+		"<localleader>gd",
+		":e $ONEDRIVE_DIR/Documents/wiki/diary/diary.md<CR>",
+		{ noremap = true, silent = true }
+	)
+	-- Open Getty Index
+	vim.keymap.set(
+		"n",
+		"<localleader>gi",
+		":e $ONEDRIVE_DIR/Documents/wiki/index.md<CR>",
+		{ noremap = true, silent = true }
+	)
+end
 -- Unused Buffers
 vim.keymap.set("n", "<localleader>b", function()
 	local curbufnr = vim.api.nvim_get_current_buf()
