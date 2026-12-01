@@ -81,6 +81,54 @@ if vim.fn.isdirectory(vim.fn.expand("$ONEDRIVE_DIR/Documents/wiki")) == 1 then
 		{ noremap = true, silent = true }
 	)
 end
+local wiki = vim.fn.expand("$ONEDRIVE_DIR/Documents/wiki")
+if vim.env.ONEDRIVE_DIR and vim.fn.isdirectory(wiki) == 1 then
+	local function explorer_at(dir, toggle)
+		local picker = Snacks.picker.get({ source = "explorer" })[1]
+		if not picker then
+			return Snacks.explorer({ cwd = dir })
+		end
+		if toggle and picker:cwd() == dir then
+			dir = vim.fn.getcwd()
+		end
+		picker:set_cwd(dir)
+		picker:find()
+		picker:focus()
+	end
+
+	local bookmarks = {
+		{ "Wiki", wiki },
+		{ "Unisporkal", wiki .. "/unisporkal" },
+		{ "Sales Tools", wiki .. "/sales-tools" },
+		{ "General", wiki .. "/general" },
+		{ "Diary", wiki .. "/diary" },
+	}
+
+	vim.keymap.set("n", "<localleader>we", function()
+		explorer_at(wiki, true)
+	end, { desc = "Explorer: toggle wiki / project root" })
+	vim.keymap.set("n", "<localleader>wp", function()
+		explorer_at(vim.fn.getcwd())
+	end, { desc = "Explorer: project root" })
+	vim.keymap.set("n", "<localleader>wb", function()
+		vim.ui.select(bookmarks, {
+			prompt = "Wiki bookmark",
+			format_item = function(b)
+				return b[1]
+			end,
+		}, function(b)
+			if b then
+				explorer_at(b[2])
+			end
+		end)
+	end, { desc = "Explorer: wiki bookmarks" })
+	vim.keymap.set("n", "<localleader>wf", function()
+		Snacks.picker.files({ cwd = wiki })
+	end, { desc = "Wiki files" })
+	vim.keymap.set("n", "<localleader>wg", function()
+		Snacks.picker.grep({ cwd = wiki })
+	end, { desc = "Wiki grep" })
+end
 -- Unused Buffers
 vim.keymap.set("n", "<localleader>b", function()
 	local curbufnr = vim.api.nvim_get_current_buf()

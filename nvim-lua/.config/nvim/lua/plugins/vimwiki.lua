@@ -1,7 +1,7 @@
 ---@diagnostic disable: undefined-global
 return {
 	"vimwiki/vimwiki",
-	event = { "BufEnter *.wiki", "BufEnter *.md" },
+	event = { "BufReadPre *.wiki", "BufReadPre *.md" },
 	keys = { "<leader>ww", "<leader>wt" },
 	init = function()
 		local wikis = {}
@@ -23,6 +23,7 @@ return {
 			diary_caption_level = 0,
 		})
 		vim.g.vimwiki_list = wikis
+		vim.g.vimwiki_global_ext = 0
 		vim.g.vimwiki_ext2syntax = {
 			[".md"] = "markdown",
 			[".markdown"] = "markdown",
@@ -43,7 +44,7 @@ return {
 		-- Notes re: links
 		-- [[path/to/the/file|friendly title]] will create a file
 		-- in the directory.  Without path, defaults to current
-		-- Work folders live under work/ in the Getty wiki; a leading / is relative to the wiki root:
-		-- [[/work/2026-08/signin-errors/investigation|Sign-in errors investigation]]
+		-- A leading / is relative to the wiki root (see wiki README.md):
+		-- [[/unisporkal/signin-errors/investigation|Sign-in errors investigation]]
 	end,
 }
