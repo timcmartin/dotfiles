@@ -43,11 +43,6 @@ vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
 	end,
 })
 
--- Parse prompts from MD
-vim.api.nvim_create_user_command("ParsePrompts", function()
-	require("user.parse_prompts_util").parse_prompts_from_markdown()
-end, {})
-
 -- Vimwiki highlights
 vim.cmd([[
       hi VimwikiHeader1 guifg=#82aaff

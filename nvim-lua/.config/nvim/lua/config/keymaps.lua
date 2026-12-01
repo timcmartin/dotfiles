@@ -60,25 +60,6 @@ vim.keymap.set("n", "<leader><Down>", "<cmd>resize -2<cr>", { desc = "Decrease W
 vim.keymap.set("n", "<leader><Right>", "<cmd>vertical resize +2<cr>", { desc = "Increase Window Width" })
 vim.keymap.set("n", "<leader><Left>", "<cmd>vertical resize -2<cr>", { desc = "Decrease Window Width" })
 
--- AI Tools Keymaps
-vim.keymap.set(
-	{ "n", "v" },
-	"<leader>ac",
-	"<cmd>CodeCompanionActions<cr>",
-	{ noremap = true, silent = true, desc = "CodeCompanion Actions" }
-)
-vim.keymap.set(
-	{ "n", "v" },
-	"<leader>aC",
-	"<cmd>CodeCompanionChat Toggle<cr>",
-	{ noremap = true, silent = true, desc = "CodeCompanion Toggle Chat" }
-)
-vim.keymap.set(
-	"v",
-	"ga",
-	"<cmd>CodeCompanionChat Add<cr>",
-	{ noremap = true, silent = true, desc = "Add to CodeCompanion Chat" }
-)
 
 vim.keymap.set(
 	"n",
