@@ -1,10 +1,10 @@
 return {
 	"folke/sidekick.nvim",
 	opts = {
+		nes = { enabled = false },
 		cli = {
-			default = "claude-opus-5",
 			tools = {
-				copilot = { cmd = { "claude", "--alt-screen", "on" } },
+				claude = { cmd = { "claude", "--alt-screen", "on" } },
 			},
 		},
 	},
@@ -12,7 +12,7 @@ return {
 		{
 			"<leader>as",
 			function()
-				require("sidekick.cli").toggle()
+				require("sidekick.cli").toggle({ name = "claude", focus = true })
 			end,
 			desc = "Sidekick Toggle CLI",
 		},

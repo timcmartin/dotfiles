@@ -80,14 +80,6 @@ vim.keymap.set(
 	{ noremap = true, silent = true, desc = "Add to CodeCompanion Chat" }
 )
 
--- Sidekick Chat (example, adjust as needed)
-vim.keymap.set(
-	{ "n", "v" },
-	"<localleader>as",
-	"<cmd>SidekickChat Toggle<cr>",
-	{ noremap = true, silent = true, desc = "Toggle Sidekick Chat" }
-)
-
 vim.keymap.set(
 	"n",
 	"<leader>js",

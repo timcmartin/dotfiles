@@ -51,10 +51,7 @@ cp -a ~/.local/share/nvim.bak/sessions ~/.local/share/nvim/sessions
 
 ## Lazy Extras
 
-● ai.copilot
-● ai.copilot-chat
 ● ai.sidekick
-● ai.supermaven
 ● coding.blink
 ● coding.yanky
 ● editor.dial
@@ -81,8 +78,6 @@ lazyvim.json
 ```json
 {
   "extras": [
-    "lazyvim.plugins.extras.ai.copilot",
-    "lazyvim.plugins.extras.ai.copilot-chat",
     "lazyvim.plugins.extras.ai.sidekick",
     "lazyvim.plugins.extras.coding.yanky",
     "lazyvim.plugins.extras.editor.dial",

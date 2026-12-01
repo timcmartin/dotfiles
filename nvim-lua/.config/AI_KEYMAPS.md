@@ -1,20 +1,14 @@
 # AI Tool Keymaps
 
-All AI tools organized under `<leader>a` (no conflicts!)
-
-## CopilotChat (LazyExtra) - Default keymaps
-- `<leader>aa` - CopilotChat Toggle
-- `<leader>ap` - CopilotChat Prompt Actions (lowercase p)
-- `<leader>ax` - CopilotChat Clear
-- `<leader>aq` - CopilotChat Quick Chat
+All AI tools organized under `<leader>a`
 
 ## Sidekick (LazyExtra) - 's' for Sidekick
-- `<leader>as` - Sidekick Toggle CLI
+- `<leader>as` - Toggle Claude Code CLI
 - `<leader>aS` - Sidekick Select CLI (capital S)
 - `<leader>aP` - Sidekick Prompts (capital P)
 - `<leader>ad` - Sidekick Detach Session
 
-## CodeCompanion - 'c' for Companion
+## CodeCompanion (Claude Code via ACP) - 'c' for Companion
 - `<leader>ac` - CodeCompanion Actions
 - `<leader>aC` - CodeCompanion Toggle Chat (capital C)
 - `ga` (visual) - Add to CodeCompanion Chat
@@ -22,24 +16,18 @@ All AI tools organized under `<leader>a` (no conflicts!)
 ## Quick Reference
 | Key | Tool | Action |
 |-----|------|--------|
-| `<leader>aa` | CopilotChat | Toggle |
-| `<leader>ap` | CopilotChat | Prompt Actions |
-| `<leader>aP` | Sidekick | Prompts |
-| `<leader>ax` | CopilotChat | Clear |
-| `<leader>aq` | CopilotChat | Quick Chat |
-| `<leader>as` | Sidekick | Toggle CLI |
+| `<leader>as` | Sidekick | Toggle Claude Code CLI |
 | `<leader>aS` | Sidekick | Select CLI |
+| `<leader>aP` | Sidekick | Prompts |
 | `<leader>ad` | Sidekick | Detach Session |
 | `<leader>ac` | CodeCompanion | Actions |
 | `<leader>aC` | CodeCompanion | Toggle Chat |
 
 ## Configuration Files
-- Sidekick: `lua/plugins/sidekick.lua` (keymap overrides)
-- CopilotChat: `lua/plugins/copilot-chat.lua` (keymap overrides)
-- CodeCompanion: `lua/config/keymaps.lua`
+- Sidekick: `lua/plugins/sidekick.lua`
+- CodeCompanion: `lua/plugins/codecompanion.lua`, keymaps in `lua/config/keymaps.lua`
 
-## Installation
-1. `:LazyExtras` to open extras menu
-2. Enable `coding.copilot-chat`
-3. Enable `ai.sidekick`
-4. `:Lazy sync` to install
+## Requirements
+- `claude` CLI on `$PATH`
+- `pnpm add -g @agentclientprotocol/claude-agent-acp` (CodeCompanion's `claude_code` adapter)
+- Auth: reuses the `claude` CLI login (`claude /login`). Optional fallback: `CLAUDE_CODE_OAUTH_TOKEN` from `claude setup-token`, exported in `~/.zsh_secrets`
