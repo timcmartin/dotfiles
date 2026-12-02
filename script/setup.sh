@@ -135,4 +135,26 @@ done
 # that plain file's content back into the repo before relinking, so rerunning
 # this script can't silently discard settings changes made outside git.)
 
+# --- Claude Skills ---
+# Each skill folder is symlinked into ~/.claude/skills/ on its own; the parent
+# directory is never replaced (Claude Code keeps its own synced/ skills there).
+# claude-skills/shared/* is linked for every account, claude-skills/work/* only
+# for the work account.
+SKILL_GROUPS=(shared)
+if [[ "$USER" == "tim.martin" ]]; then
+  SKILL_GROUPS+=(work)
+fi
+mkdir -p "$HOME/.claude/skills"
+shopt -s nullglob
+for group in "${SKILL_GROUPS[@]}"; do
+  for skill in "$DOTFILES_DIR/claude-skills/$group"/*/; do
+    skill="${skill%/}"
+    target="$HOME/.claude/skills/$(basename "$skill")"
+    backup_and_remove "$target"
+    ln -s "$skill" "$target"
+    echo "Linked skill $(basename "$skill")"
+  done
+done
+shopt -u nullglob
+
 echo "Dotfiles setup complete. Backups (if any) are in $BACKUP_DIR"

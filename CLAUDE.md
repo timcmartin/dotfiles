@@ -41,6 +41,7 @@ Special cases (see `script/setup.sh`):
 - `tmuxinator/` → `~/.config/tmuxinator/` (stowed with `--no-folding` so each `*.yml` is an individual symlink, letting edits flow back to the repo)
 - `nvim-lua/` → stowed with `-t ~` separately
 - `claude/` → `~/.claude/`, individual files via `--no-folding` (see [Claude Code Settings](#claude-code-settings) — this one needs special handling on rerun)
+- `claude-skills/` is not stowed. `setup.sh` symlinks each skill folder into `~/.claude/skills/<name>`: `claude-skills/shared/*` for every account, `claude-skills/work/*` only for `tim.martin`. Never put skills under `claude/.claude/skills/`, because `backup_and_remove` would move the real `~/.claude/skills` (which holds Claude Code's `synced/` skills) into the backup folder.
 
 ### `.stow-local-ignore`
 
