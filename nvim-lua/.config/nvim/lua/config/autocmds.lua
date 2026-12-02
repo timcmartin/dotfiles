@@ -35,6 +35,19 @@ vim.api.nvim_create_autocmd("BufWritePre", {
 	desc = "Generate wiki header for diary entries except for diary.md",
 })
 
+local career_src = vim.fn.expand("$ONEDRIVE_DIR/Documents/wiki/career/")
+local career_dst = vim.fn.expand("$DROPBOX_DIR/vimwiki/career/")
+if vim.env.ONEDRIVE_DIR and vim.env.DROPBOX_DIR and vim.fn.isdirectory(career_dst) == 1 then
+	vim.api.nvim_create_autocmd("BufWritePost", {
+		group = vim.api.nvim_create_augroup("CareerMirror", { clear = true }),
+		pattern = "*/Documents/wiki/career/*",
+		callback = function()
+			vim.system({ "rsync", "-a", "--delete", "--exclude", ".DS_Store", career_src, career_dst })
+		end,
+		desc = "Mirror wiki career/ to Dropbox",
+	})
+end
+
 -- Syntax for TodoTxt
 vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
 	pattern = "todo.txt",

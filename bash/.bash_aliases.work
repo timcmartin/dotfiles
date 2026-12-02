@@ -74,6 +74,7 @@ alias gikarmabrowser='pnpm debug-test'
 alias gilock='g co Gemfile.lock'
 alias gimerge='git merge --no-ff'
 alias givim="nvim -O $ONEDRIVE_DIR/Documents/wiki/diary/diary.md $ONEDRIVE_DIR/Documents/wiki/index.md"
+alias career-sync='rsync -a --delete --exclude .DS_Store "$ONEDRIVE_DIR/Documents/wiki/career/" "$DROPBOX_DIR/vimwiki/career/"'
 
 # Directory navigation - Getty projects
 alias account='cd $UNISPORKAL/account'
