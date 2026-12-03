@@ -99,6 +99,7 @@ alias srp='cd $UNISPORKAL/search'
 alias styles='cd $UNISPORKAL/gems/unisporkal_styles'
 alias unisporkal='cd $UNISPORKAL'
 alias sci='cd $GETTY_SRC/sci'
+alias salestools='cd $GETTY_SRC/sales-tools'
 
 # Unisporkal monorepo management
 alias uni_pre_update='proxy && git checkout master | uniadmin && git checkout master && gilock'
