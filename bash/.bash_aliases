@@ -22,6 +22,7 @@ alias git_clean_merged='git checkout master | git branch --merged| egrep -v "(^\
 alias git-repos='git-repos.sh'
 alias brall='git-repos.sh'
 alias gdm='git diff master > changes.diff'
+alias lg='lazygit'
 
 # Development tools
 # alias watchlint="esw -w --changed app/javascript/react --ext .js,.jsx --color"
