@@ -48,6 +48,55 @@ if vim.env.ONEDRIVE_DIR and vim.env.DROPBOX_DIR and vim.fn.isdirectory(career_ds
 	})
 end
 
+-- OneDrive's File Provider replaces each file shortly after a save, round-tripping
+-- mtime through a double and losing ~64ns. Neovim compares mtime to the nanosecond,
+-- so :checktime (FocusGained) warns W12 and the next :w warns W10. When that is the
+-- only drift (same size, < 1µs) from Neovim's last read or write, ignore it on :checktime and
+-- restore the exact mtime before :w; real external edits still warn.
+local ffi = require("ffi")
+pcall(ffi.cdef, "struct timespec { int64_t tv_sec; long tv_nsec; };")
+pcall(ffi.cdef, "int utimensat(int dirfd, const char *path, const struct timespec times[2], int flags);")
+local AT_FDCWD, UTIME_OMIT = -2, -2
+local function onedrive_drift_only(buf, path)
+	local written = vim.b[buf].onedrive_written
+	local st = written and vim.uv.fs_stat(path)
+	if not st or st.size ~= written[3] then
+		return false
+	end
+	local drift = (st.mtime.sec - written[1]) * 1e9 + (st.mtime.nsec - written[2])
+	return drift ~= 0 and math.abs(drift) < 1000
+end
+vim.api.nvim_create_augroup("OneDriveMtime", { clear = true })
+vim.api.nvim_create_autocmd({ "BufReadPost", "BufWritePost" }, {
+	group = "OneDriveMtime",
+	pattern = "*/Library/CloudStorage/*",
+	callback = function(ev)
+		local st = vim.uv.fs_stat(ev.match)
+		vim.b[ev.buf].onedrive_written = st and { st.mtime.sec, st.mtime.nsec, st.size } or nil
+	end,
+	desc = "Record the exact mtime Neovim last read or wrote for a OneDrive file",
+})
+vim.api.nvim_create_autocmd("FileChangedShell", {
+	group = "OneDriveMtime",
+	pattern = "*/Library/CloudStorage/*",
+	callback = function(ev)
+		vim.v.fcs_choice = onedrive_drift_only(ev.buf, vim.api.nvim_buf_get_name(ev.buf)) and "" or "ask"
+	end,
+	desc = "Ignore OneDrive's sub-microsecond mtime rounding on :checktime",
+})
+vim.api.nvim_create_autocmd("BufWritePre", {
+	group = "OneDriveMtime",
+	pattern = "*/Library/CloudStorage/*",
+	callback = function(ev)
+		local written = vim.b[ev.buf].onedrive_written
+		if onedrive_drift_only(ev.buf, ev.match) then
+			local times = ffi.new("struct timespec[2]", { { 0, UTIME_OMIT }, { written[1], written[2] } })
+			ffi.C.utimensat(AT_FDCWD, ev.match, times, 0)
+		end
+	end,
+	desc = "Undo OneDrive's sub-microsecond mtime rounding so :w doesn't warn",
+})
+
 -- Syntax for TodoTxt
 vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
 	pattern = "todo.txt",
